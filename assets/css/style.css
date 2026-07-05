@@ -139,31 +139,15 @@ img { max-width: 100%; display: block; }
   gap: 0.7rem;
   text-decoration: none;
 }
-.brand-mark { width: 44px; height: 30px; flex: none; }
-.mark-sun { fill: var(--gold); }
-.mark-ridge { fill: var(--sage); opacity: 0.85; }
-.mark-ridge-front { fill: var(--pine-mid); }
-.site-nav .mark-ridge { fill: #b8c49a; }
-.site-nav .mark-ridge-front { fill: #e6ead6; }
-.brand-text {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: var(--paper);
-  line-height: 1.05;
-  letter-spacing: 0.02em;
-  display: flex;
-  flex-direction: column;
-}
-.brand-text em {
-  font-family: var(--font-body);
-  font-style: normal;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-top: 0.18rem;
+/* Full-color brand logo sits on a light "chip" so it reads on the dark nav/hero */
+.brand-logo {
+  height: 50px;
+  width: auto;
+  flex: none;
+  background: var(--paper);
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.4);
 }
 .nav-links {
   display: flex;
@@ -501,7 +485,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: -12% 0;
   background-size: cover;
-  background-position: center 30%;
+  background-position: center 58%;
   will-change: transform;
 }
 .story-scrim {
@@ -620,11 +604,14 @@ img { max-width: 100%; display: block; }
   padding-bottom: 2rem;
   border-bottom: 1px solid rgba(250, 248, 242, 0.12);
 }
-.footer-brand { display: flex; align-items: center; gap: 0.9rem; }
-.footer-brand .brand-mark { width: 52px; height: 36px; }
-.footer-brand .mark-ridge { fill: #b8c49a; }
-.footer-brand .mark-ridge-front { fill: #e6ead6; }
-.footer-name { font-family: var(--font-display); font-size: 1.15rem; color: var(--paper); }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+.footer-logo {
+  height: 62px;
+  width: auto;
+  background: var(--paper);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
 .footer-tag { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--gold); }
 .footer-links { display: flex; gap: 1.6rem; flex-wrap: wrap; }
 .footer-links a {
