@@ -93,3 +93,46 @@ if (storyBg && !reduceMotion) {
     { passive: true }
   );
 }
+
+// Contact form: send in the background and show the result under the form instead of
+// navigating to the Apps Script page. The script answers with JSON when format=json is sent.
+const form = document.getElementById('contactForm');
+const statusEl = document.getElementById('formStatus');
+if (form && statusEl && window.fetch) {
+  const showStatus = (html, isError) => {
+    statusEl.innerHTML = html;
+    statusEl.classList.toggle('error', !!isError);
+    statusEl.hidden = false;
+  };
+  const fallback = 'Please try again, or email us at <a href="mailto:contact@theeastridge.com">contact@theeastridge.com</a>.';
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = new FormData(form);
+    if (!data.get('cf-turnstile-response')) {
+      showStatus('Please wait a moment for the security check above the button to finish, then send again.', true);
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    statusEl.hidden = true;
+
+    const params = new URLSearchParams(data);
+    params.set('format', 'json');
+    try {
+      const res = await fetch(`${form.action}?${params.toString()}`, { method: 'GET', redirect: 'follow' });
+      const out = await res.json();
+      if (out.ok) {
+        form.reset();
+        showStatus('Thank you! Your message has been received. Someone from our team will be in touch soon.');
+      } else {
+        showStatus(`Sorry, we couldn't verify your message. ${fallback}`, true);
+      }
+    } catch (err) {
+      showStatus(`Sorry, something went wrong sending your message. ${fallback}`, true);
+    } finally {
+      button.disabled = false;
+      if (window.turnstile) window.turnstile.reset();  // tokens are single-use
+    }
+  });
+}
